@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="AR COLLECTION BARA — Modern, timeless clothing that defines your style. Explore our curated collections.">
+  <title>AR COLLECTION BARA | Redefine Fashion</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefcf8;
+      color: #1e1e1e;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* container utility */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* header & navigation */
+    .header {
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(0px);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0;
+      flex-wrap: wrap;
+    }
+
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .logo .ar {
+      color: #c79b2e;
+      background: linear-gradient(135deg, #c79b2e 0%, #b07d1a 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .logo .bara {
+      font-weight: 500;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      color: #2c2c2c;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2d2d2d;
+      transition: color 0.2s ease;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #c79b2e;
+    }
+
+    .cart-icon {
+      position: relative;
+      font-size: 1.3rem;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #2d2d2d;
+    }
+
+    /* hero section */
+    .hero {
+      background: linear-gradient(112deg, #f3efe7 0%, #f9f5ed 100%);
+      padding: 4rem 0 5rem 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-badge {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #c79b2e;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .hero-content h2 {
+      font-size: 3.3rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+      color: #1e1e1e;
+    }
+
+    .hero-content h2 span {
+      background: linear-gradient(120deg, #c79b2e, #e2b13b);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: #4a4a4a;
+      margin-bottom: 2rem;
+      max-width: 500px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: #1e1e1e;
+      color: white;
+      border: none;
+      padding: 0.9rem 2rem;
+      font-weight: 600;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background-color: #c79b2e;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(199, 155, 46, 0.2);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #2c2c2c;
+      padding: 0.9rem 2rem;
+      font-weight: 600;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      color: #2c2c2c;
+    }
+
+    .btn-outline:hover {
+      background: #2c2c2c;
+      color: white;
+      border-color: #2c2c2c;
+    }
+
+    .hero-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-image img {
+      max-width: 100%;
+      border-radius: 32px;
+      box-shadow: 0 25px 40px -15px rgba(0, 0, 0, 0.2);
+      object-fit: cover;
+      width: 100%;
+      max-height: 450px;
+    }
+
+    /* section titles */
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #6c6c6c;
+      margin-bottom: 3rem;
+      font-weight: 400;
+    }
+
+    /* products grid */
+    .products-section {
+      padding: 5rem 0;
+      background: #ffffff;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.02);
+      border: 1px solid #f0ede8;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+      border-color: #e9e2d4;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.02);
+    }
+
+    .product-info {
+      padding: 1.2rem 1rem 1.5rem;
+      text-align: center;
+    }
+
+    .product-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .product-price {
+      color: #c79b2e;
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin: 0.5rem 0;
+    }
+
+    .add-to-cart {
+      background: none;
+      border: 1px solid #dddcd8;
+      padding: 0.6rem 1rem;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .add-to-cart:hover {
+      background: #1e1e1e;
+      color: white;
+      border-color: #1e1e1e;
+    }
+
+    /* about section */
+    .about-section {
+      background: #faf7f2;
+      padding: 5rem 0;
+    }
+
+    .about-content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .about-text h3 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .about-text p {
+      color: #4f4f4f;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .about-img {
+      flex: 1;
+      border-radius: 32px;
+      overflow: hidden;
+    }
+
+    .about-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 28px;
+    }
+
+    /* newsletter */
+    .newsletter {
+      background: #1e1e1e;
+      color: white;
+      padding: 4rem 2rem;
+      text-align: center;
+      border-radius: 0px;
+    }
+
+    .newsletter-container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .newsletter h3 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .newsletter p {
+      margin-bottom: 2rem;
+      opacity: 0.8;
+    }
+
+    .news-form {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .news-form input {
+      flex: 1;
+      padding: 0.9rem 1.2rem;
+      border-radius: 60px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      min-width: 220px;
+    }
+
+    .news-form button {
+      background: #c79b2e;
+      border: none;
+      padding: 0 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #1e1e1e;
+      font-weight: 700;
+    }
+
+    .news-form button:hover {
+      background: #e0b354;
+      transform: scale(0.98);
+    }
+
+    /* footer */
+    .footer {
+      background: #0f0f0f;
+      color: #cfcfcf;
+      padding: 3rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-col p {
+      margin-top: 0.8rem;
+      max-width: 260px;
+      font-size: 0.9rem;
+    }
+
+    .footer-col h4 {
+      color: white;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-col ul li a {
+      color: #bcbcbc;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover {
+      color: #c79b2e;
+    }
+
+    .social-icons i {
+      font-size: 1.4rem;
+      margin-right: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .social-icons i:hover {
+      color: #c79b2e;
+    }
+
+    .copyright {
+      text-align: center;
+      border-top: 1px solid #262626;
+      padding-top: 2rem;
+      font-size: 0.8rem;
+    }
+
+    /* mobile menu */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+      .nav-links {
+        position: fixed;
+        top: 75px;
+        left: -100%;
+        background: white;
+        width: 80%;
+        height: calc(100vh - 75px);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 2rem 2rem;
+        gap: 1.8rem;
+        transition: 0.3s ease;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.05);
+        z-index: 99;
+      }
+      .nav-links.active {
+        left: 0;
+      }
+      .hamburger {
+        display: block;
+      }
+      .hero-content h2 {
+        font-size: 2.4rem;
+      }
+      .hero-grid {
+        flex-direction: column;
+      }
+      .btn-group {
+        justify-content: center;
+      }
+      .hero-content {
+        text-align: center;
+      }
+      .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .about-content {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-content h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+    <nav class="navbar">
+      <div class="logo">
+        <h1><span class="ar">AR COLLECTION</span><span class="bara"> BARA</span></h1>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#collection">Collection</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#" class="cart-icon"><i class="fas fa-shopping-bag"></i></a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <i class="fas fa-bars"></i>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero section / Home -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="hero-badge">✦ BARA ESSENCE ✦</span>
+        <h2>Where <span>Style</span> Meets<br>Urban Elegance</h2>
+        <p>Discover the new wave of fashion — AR COLLECTION BARA brings premium fabrics, timeless cuts, and bold attitude.</p>
+        <div class="btn-group">
+          <a href="#collection" class="btn-primary"><i class="fas fa-arrow-right"></i> Shop Now</a>
+          <a href="#about" class="btn-outline">Explore Story</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg?auto=compress&cs=tinysrgb&w=800&h=1000&fit=crop" alt="AR Collection Bara model" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Collection -->
+  <section id="collection" class="products-section">
+    <div class="container">
+      <h2 class="section-title">Timeless <span style="color:#c79b2e;">Collections</span></h2>
+      <p class="section-sub">Handpicked essentials — designed for the modern soul</p>
+      <div class="product-grid" id="productGrid">
+        <!-- products injected via JS for maintainability but also static fallback -->
+      </div>
+    </div>
+  </section>
+
+  <!-- About AR COLLECTION BARA -->
+  <section id="about" class="about-section">
+    <div class="container about-content">
+      <div class="about-text">
+        <h3>Beyond Clothing — <br>AR COLLECTION <span style="color:#c79b2e;">BARA</span></h3>
+        <p>Born from the streets and refined by heritage, BARA represents fearless authenticity. Our mission is to craft garments that blend minimalistic architecture with vibrant energy. Every stitch embodies passion, quality, and individuality.</p>
+        <p>We believe fashion should be sustainable, accessible, and always iconic. Join the movement — wear your story.</p>
+        <a href="#" class="btn-primary" style="background:#c79b2e; color:#1e1e1e;">Discover the Legacy <i class="fas fa-feather-alt"></i></a>
+      </div>
+      <div class="about-img">
+        <img src="https://images.pexels.com/photos/1082526/pexels-photo-1082526.jpeg?auto=compress&cs=tinysrgb&w=800&h=1000&fit=crop" alt="AR Collection Bara craftsmanship">
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <div class="newsletter">
+    <div class="newsletter-container">
+      <h3>Join the BARA Circle</h3>
+      <p>Subscribe for early access, exclusive drops & style inspiration.</p>
+      <form class="news-form" id="newsletterForm">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit"><i class="fas fa-paper-plane"></i> Subscribe</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3 style="color:white; font-size:1.5rem;">AR COLLECTION BARA</h3>
+        <p>Redefining street couture with premium craftsmanship and unique character.</p>
+        <div class="social-icons">
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-facebook-f"></i>
+          <i class="fab fa-twitter"></i>
+          <i class="fab fa-youtube"></i>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Limited Edition</a></li>
+          <li><a href="#">Lookbook</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>© 2025 AR COLLECTION BARA — All rights reserved. Designed with purpose.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Product data for AR COLLECTION BARA
+  const products = [
+    { id: 1, name: "Oversized Archive Tee", price: "$49", img: "https://images.pexels.com/photos/1656684/pexels-photo-1656684.jpeg?auto=compress&cs=tinysrgb&w=600&h=800&fit=crop", alt: "Classic white tee" },
+    { id: 2, name: "Bara Denim Jacket", price: "$129", img: "https://images.pexels.com/photos/1545206/pexels-photo-1545206.jpeg?auto=compress&cs=tinysrgb&w=600&h=800&fit=crop", alt: "denim jacket" },
+    { id: 3, name: "Sculpt Knit Dress", price: "$89", img: "https://images.pexels.com/photos/1082526/pexels-photo-1082526.jpeg?auto=compress&cs=tinysrgb&w=600&h=800&fit=crop", alt: "elegant dress" },
+    { id: 4, name: "Cargo Utility Pants", price: "$99", img: "https://images.pexels.com/photos/1598507/pexels-photo-1598507.jpeg?auto=compress&cs=tinysrgb&w=600&h=800&fit=crop", alt: "cargo pants" },
+    { id: 5, name: "Cropped Hoodie", price: "$79", img: "https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg?auto=compress&cs=tinysrgb&w=600&h=800&fit=crop", alt: "hoodie" },
+    { id: 6, name: "Leather Racer Jacket", price: "$199", img: "https://images.pexels.com/photos/1468379/pexels-photo-1468379.jpeg?auto=compress&cs=tinysrgb&w=600&h=800&fit=crop", alt: "leather jacket" }
+  ];
+
+  const productGrid = document.getElementById('productGrid');
+
+  function renderProducts() {
+    if (!productGrid) return;
+    productGrid.innerHTML = products.map(product => `
+      <div class="product-card">
+        <img class="product-img" src="${product.img}" alt="${product.alt}" loading="lazy">
+        <div class="product-info">
+          <div class="product-title">${product.name}</div>
+          <div class="product-price">${product.price}</div>
+          <button class="add-to-cart" data-id="${product.id}" data-name="${product.name}" data-price="${product.price}">
+            <i class="fas fa-shopping-cart"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+    `).join('');
+
+    // attach event listeners to all add-to-cart buttons
+    document.querySelectorAll('.add-to-cart').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const productName = btn.getAttribute('data-name');
+        alert(`✨ "${productName}" added to your bag (demo). Experience AR COLLECTION BARA style!`);
+      });
+    });
+  }
+
+  renderProducts();
+
+  // Mobile Hamburger Menu Toggle
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+
+  if (hamburger && navLinks) {
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+    // close menu when clicking on any nav link (optional)
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+  }
+
+  // smooth scroll for anchor links (internal)
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === "#" || targetId === "") return;
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        e.preventDefault();
+        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // update active class on nav (simple)
+        document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+        this.classList.add('active');
+      }
+    });
+  });
+
+  // Newsletter subscription alert
+  const newsletterForm = document.getElementById('newsletterForm');
+  if (newsletterForm) {
+    newsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const emailInput = newsletterForm.querySelector('input[type="email"]');
+      if (emailInput.value.trim() !== "") {
+        alert(`📬 Thanks for subscribing, ${emailInput.value}! You’ll receive BARA updates soon.`);
+        emailInput.value = "";
+      } else {
+        alert("Please enter a valid email address.");
+      }
+    });
+  }
+
+  // Highlight active section on scroll (basic)
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    const scrollPos = window.scrollY + 150;
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.offsetHeight;
+      if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+        current = section.getAttribute('id');
+      }
+    });
+    const navItems = document.querySelectorAll('.nav-links a');
+    navItems.forEach(item => {
+      item.classList.remove('active');
+      const href = item.getAttribute('href');
+      if (href === `#${current}`) {
+        item.classList.add('active');
+      }
+      if (current === '' && href === '#home') {
+        item.classList.add('active');
+      }
+    });
+    if (current === '') {
+      document.querySelector('.nav-links a[href="#home"]')?.classList.add('active');
+    }
+  });
+</script>
+</body>
+</html>
